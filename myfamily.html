@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Family - Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Reset & Body */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family:'Cormorant Garamond', serif;
+    color:#f5f3ef;
+    background: radial-gradient(circle at top, #0b0f2e, #03060f 80%);
+    overflow:hidden;
+    height:100vh;
+    cursor:none;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-top:5rem; /* increased to leave space for top nav */
+}
+
+/* Starfield */
+#starfield { position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; }
+
+/* Page Title */
+.page-title {
+    width:100%;
+    text-align:center;
+    font-family:'Great Vibes', cursive;
+    font-size:3rem;
+    color:#ffeecf;
+    text-shadow:0 0 15px rgba(255,255,200,0.7);
+    margin-bottom:1.5rem;
+}
+
+/* TOP NAVIGATION */
+.top-nav {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    display: flex;
+    gap: 12px;
+}
+.top-nav a {
+    color: #ffeecf;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s ease, opacity 0.3s ease, transform 0.2s ease;
+    opacity: 0.85;
+}
+.top-nav a:hover,
+.top-nav a.active {
+    opacity: 1;
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.15);
+}
+
+/* Container for full-screen-wide cards */
+.family-container {
+    display:flex;
+    flex-direction:row;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    width:95%;
+    height:60vh;
+    margin-top:2rem;
+}
+
+/* Individual vertical rectangle cards */
+.family-card {
+    flex:1;
+    height:75vh;
+    background: rgba(240,240,240,0.08);
+    backdrop-filter: blur(14px);
+    border-radius:20px;
+    padding:1rem;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    text-align:center;
+    box-shadow:0 4px 20px rgba(240,240,240,0.1);
+    opacity:0;
+    transform: scale(0.95);
+    animation: fadePulse 0.8s forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+.family-card:nth-child(1) { animation-delay:0.2s; }
+.family-card:nth-child(2) { animation-delay:0.4s; }
+.family-card:nth-child(3) { animation-delay:0.6s; }
+
+@keyframes fadePulse {
+    0% { opacity:0; transform:scale(0.95); }
+    50% { opacity:1; transform:scale(1.02); }
+    100% { opacity:1; transform:scale(1); }
+}
+
+/* Hover */
+.family-card:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow:0 10px 35px rgba(255,255,220,0.3);
+    filter: brightness(1.1) saturate(1.05);
+}
+
+/* Image */
+.family-image {
+    width:100%;
+    height:60%;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:1rem;
+    border:1px solid rgba(240,240,240,0.2);
+}
+
+.family-title {
+    font-size:1.6rem;
+    font-weight:700;
+    color:#ffeecf;
+    margin-bottom:0.4rem;
+}
+
+.family-message {
+    font-size:1rem;
+    font-style:italic;
+    color:#d3ecff;
+    line-height:1.4;
+}
+
+/* Custom Cursor */
+#custom-cursor {
+    position:fixed;
+    top:0;
+    left:0;
+    width:25px;
+    height:25px;
+    border-radius:50%;
+    pointer-events:none;
+    background: radial-gradient(circle,#ffeecf 20%,#a7d8ff 80%);
+    box-shadow:0 0 20px rgba(240,240,240,0.6);
+    mix-blend-mode:screen;
+    opacity:0.8;
+    transition: transform 0.1s ease,width 0.2s ease,height 0.2s ease,opacity 0.3s ease, box-shadow 0.3s ease;
+    z-index:1000;
+}
+
+/* Bottom Navigation Buttons */
+.bottom-nav {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: flex-end;
+    z-index: 100;
+}
+.nav-button {
+    padding: 0.7rem 1.5rem;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    color: #ffeecf;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.nav-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 30px rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Responsive */
+@media(max-width:1000px){
+    body{ overflow:auto; }
+    .family-container{
+        flex-direction:column;
+        height:auto;
+    }
+    .family-card{
+        width:90%;
+        height:auto;
+    }
+    .top-nav{ position:static; text-align:center; margin-bottom:1rem; gap:10px; }
+    .top-nav a{ font-size:0.85rem; padding:6px 10px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+
+<!-- TOP NAVIGATION -->
+<div class="top-nav">
+    <a href="index.html">Home</a>
+    <a href="education.html">Education</a>
+    <a href="achievements.html">Achievements</a>
+    <a href="myfamily.html" class="active">My Family</a>
+    <a href="mybatchmates.html">My Batchmates</a>
+</div>
+
+<h1 class="page-title">My Family</h1>
+
+<div class="family-container">
+    <!-- Dad -->
+    <div class="family-card">
+        <img src="dad.jpg" alt="Dad Photo" class="family-image">
+        <div class="family-title">Cris Ucol</div>
+        <div class="family-message">I'm proud of him for sustaining me and my family, thank you dad for slowly helping me achieve my dreams.</div>
+    </div>
+
+    <!-- Mom -->
+    <div class="family-card">
+        <img src="mom.jpg" alt="Mom Photo" class="family-image">
+        <div class="family-title">April Joy Coronado</div>
+        <div class="family-message">The most important woman in my life, I hope in every universe and time, I'll still be her daughter.</div>
+    </div>
+
+    <!-- Best Friend -->
+    <div class="family-card">
+        <img src="besh.jpg" alt="Best Friend Photo" class="family-image">
+        <div class="family-title">Daneschel Delos Santos</div>
+        <div class="family-message">It's true what they say, a soulmate isn't always your lover, sometimes it's your best friend.</div>
+    </div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+    <a href="achievements.html" class="nav-button">← Previous</a>
+    <a href="mybatchmates.html" class="nav-button">Next →</a>
+</div>
+
+<div id="custom-cursor"></div>
+
+<script>
+// Starfield
+const canvas=document.getElementById('starfield'); 
+const ctx=canvas.getContext('2d'); 
+let stars=[]; 
+const numStars=200;
+function resize(){ 
+    canvas.width=window.innerWidth; 
+    canvas.height=window.innerHeight; 
+    stars=Array.from({length:numStars},()=>({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        radius:Math.random()*1.5,
+        alpha:Math.random(),
+        speed:Math.random()*0.2+0.02
+    }));
+}
+resize(); 
+window.addEventListener('resize',resize);
+function animateStars(){ 
+    ctx.clearRect(0,0,canvas.width,canvas.height); 
+    ctx.fillStyle='#fff'; 
+    stars.forEach(star=>{
+        star.y+=star.speed;
+        if(star.y>canvas.height) star.y=0; 
+        ctx.globalAlpha=star.alpha; 
+        ctx.beginPath(); 
+        ctx.arc(star.x,star.y,star.radius,0,Math.PI*2); 
+        ctx.fill();
+    }); 
+    requestAnimationFrame(animateStars);
+}
+animateStars();
+
+// Cursor
+const cursor=document.getElementById('custom-cursor'); 
+document.addEventListener('mousemove',e=>{ 
+    cursor.style.top=e.clientY+'px'; 
+    cursor.style.left=e.clientX+'px'; 
+    cursor.style.transform='translate(-50%,-50%)';
+});
+</script>
+
+</body>
+</html>
